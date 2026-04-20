@@ -1,0 +1,138 @@
+# Fast calibration recipe for the advanced 2D Bosch physical model.
+# Same physics as configBoschPhysical70.txt, but shorter and with
+# checkpoint surfaces every cycle so the scallops can be tuned quickly.
+
+# Units
+lengthUnit=um
+timeUnit=s
+
+# Geometry
+gridDelta=0.02
+xExtent=1.8
+yExtent=8.0
+trenchWidth=0.55
+maskHeight=0.65
+maskTaperAngle=0.0
+halfTrench=false
+initialTrenchDepth=0.0
+
+# Execution
+numThreads=12
+numCycles=12
+saveEvery=1
+outputDir=examples/boschProcess/runs/physical12_calibration
+logLevel=ERROR
+
+# Polymer handling
+persistentPolymerLayer=true
+stripPolymerEachCycle=false
+
+# Numerics
+fluxEngine=CT
+raysPerPoint=900
+maxReflections=4
+maxBoundaryHits=128
+smoothingNeighbors=1
+coverageTolerance=1.0e-4
+coverageMaxIterations=12
+timeStepRatio=0.20
+adaptiveTimeStepping=true
+calculateIntermediateVelocities=false
+spatialScheme=LF_2
+
+# Dynamic aspect-ratio tracking from the actual evolving surface
+useDynamicAspectRatio=true
+measurementProbeDepth=0.04
+measurementSamples=24
+minimumTrackedWidth=0.04
+
+# Fallback / long-run proxy if dynamic tracking is disabled
+aspectRatioStart=0.0
+aspectRatioEnd=9.0
+neutralTransportDecay=0.085
+minNeutralFactor=0.40
+ionTransportDecay=0.060
+minIonFactor=0.55
+residenceGain=0.18
+residenceSaturationAR=4.5
+morphlexCompensationStart=1.00
+morphlexCompensationEnd=1.20
+passivationTrimStart=1.00
+passivationTrimEnd=0.85
+
+# Deposition step
+depTimeStart=1.2
+depTimeEnd=1.2
+depRateStart=0.010
+depRateEnd=0.0088
+depStickingProbabilityStart=0.08
+depStickingProbabilityEnd=0.06
+depSourceExponentStart=1.0
+depSourceExponentEnd=1.0
+
+# Bottom clear step
+clearTimeStart=1.2
+clearTimeEnd=1.2
+clearPolyRateStart=-0.016
+clearPolyRateEnd=-0.014
+clearSiRateStart=-0.0018
+clearSiRateEnd=-0.0012
+clearMaskRateStart=0.0
+clearMaskRateEnd=0.0
+clearStickingProbabilityStart=1.0
+clearStickingProbabilityEnd=1.0
+clearSourceExponentStart=1400
+clearSourceExponentEnd=850
+
+# Main etch step using SF6/C4F8
+etchTimeStart=1.2
+etchTimeEnd=1.2
+etchIonFluxStart=8.0
+etchIonFluxEnd=9.0
+etchantFluxStart=1500
+etchantFluxEnd=1200
+meanEnergyStart=110
+meanEnergyEnd=140
+sigmaEnergyStart=10
+sigmaEnergyEnd=12
+etchIonExponentStart=850
+etchIonExponentEnd=1100
+
+# Material / chemistry parameters
+betaESiStart=0.72
+betaESiEnd=0.69
+betaEMask=0.02
+betaEPolymerStart=0.020
+betaEPolymerEnd=0.026
+
+maskRho=500
+maskEthSp=20
+maskASp=0.0139
+maskBSp=9.3
+
+polymerRho=5.0
+polymerEthSp=15
+polymerASp=0.022
+polymerBSp=8.5
+polymerUsePolyCosThetaYield=true
+polymerA1=-0.26
+polymerA2=2.72
+polymerA3=-4.30
+polymerA4=1.95
+
+substrateRho=5.02
+substrateEthSp=20
+substrateEthIe=15
+substrateASp=0.0337
+substrateBSp=9.3
+substrateAIe=7.0
+substrateBIe=0.80
+substrateKSigma=250
+substrateBetaSigma=0.030
+
+# Ion angular model
+thetaRMinDeg=72
+thetaRMaxDeg=88
+ionMinAngleDeg=78
+ionInflectAngleDeg=88
+ionNL=10

@@ -1,0 +1,70 @@
+# Advanced 2D Bosch emulation with three-step cycles.
+# This is still an emulation model, but it is designed to be a better
+# recipe-development sandbox than the stock boschProcessEmulate.py example.
+
+# Geometry
+gridDelta = 0.03
+xExtent = 2.5
+yExtent = 8.0
+
+trenchWidth = 0.70
+maskHeight = 0.70
+maskTaperAngle = 0.0
+halfTrench = false
+initialTrenchDepth = 0.0
+
+# Execution
+numThreads = 12
+numCycles = 70
+saveEvery = 5
+ashAfterEachCycle = true
+outputDir = examples/boschProcess/runs/morphlex70_2d
+
+# Optional pre-open
+initialEtch2Time = 0.0
+initialEtch2SiRate = -0.020
+
+# Deposition step (Dep 1)
+depTimeStart = 1.2
+depTimeEnd = 1.2
+depositionRateStart = 0.025
+depositionRateEnd = 0.018
+depositionStickingProbabilityStart = 0.06
+depositionStickingProbabilityEnd = 0.04
+depositionSourceExponentStart = 1.0
+depositionSourceExponentEnd = 1.0
+
+# Bottom-clear step (Etch 1)
+clearTimeStart = 1.2
+clearTimeEnd = 1.2
+clearPolyRateStart = -0.026
+clearPolyRateEnd = -0.022
+clearSiRateStart = -0.0045
+clearSiRateEnd = -0.0030
+clearStickingProbabilityStart = 1.0
+clearStickingProbabilityEnd = 1.0
+clearSourceExponentStart = 1800
+clearSourceExponentEnd = 700
+clearMinExponent = 300
+
+# Main isotropic etch step (Etch 2)
+etch2TimeStart = 1.2
+etch2TimeEnd = 1.2
+etch2SiRateStart = -0.050
+etch2SiRateEnd = -0.032
+etch2PolymerLossRateStart = 0.0
+etch2PolymerLossRateEnd = -0.0015
+
+# Aspect-ratio / transport heuristics
+neutralTransportDecay = 0.11
+minTransportFactor = 0.45
+ionEnergyDecay = 0.12
+minIonFactor = 0.35
+residenceGain = 0.28
+residenceSaturationAR = 4.0
+
+# "Morphlex" recipe compensation ramp
+morphlexCompensationStart = 1.00
+morphlexCompensationEnd = 1.22
+passivationTrimStart = 1.00
+passivationTrimEnd = 0.72

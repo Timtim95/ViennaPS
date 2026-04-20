@@ -1,0 +1,51 @@
+# =========================
+# GEOMETRY
+# =========================
+gridDelta=0.05
+xExtent=3.0
+yExtent=3.0
+
+holeRadius=0.15
+maskHeight=1.0
+taperAngle=0.0
+
+# =========================
+# GLOBAL
+# =========================
+numCycles=10
+ionSourceExponent=500
+
+# =========================
+# DEPOSITION STEP
+# =========================
+stickingDep=0.1
+
+Flux_ionD=3.0e15
+Flux_neuD=1.0e18
+
+alphaDep=8.0
+betaDep=0.4
+
+depTime=3
+
+# =========================
+# ETCH STEP
+# =========================
+stickingEtchPoly=0.1
+stickingEtchMask=0.2
+stickingEtchSubs=0.2
+
+Flux_ionE=4.0e15
+Flux_neuE=5.0e18
+
+alphaPoly=-120
+alphaSubs=-250
+alphaMask=-15
+
+betaPoly=-0.03
+betaSubs=-0.8
+betaMask=-0.05
+
+etchTime = 8
+depTime = 3
+numCycles = 10

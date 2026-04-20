@@ -1,0 +1,138 @@
+# Long-run deeper, more scalloped Bosch recipe.
+# Mirrors configBoschPhysical12DeepScallop.txt for 70-cycle HAR studies.
+
+# Units
+lengthUnit=um
+timeUnit=s
+
+# Geometry
+gridDelta=0.02
+xExtent=1.8
+yExtent=8.0
+trenchWidth=0.55
+maskHeight=0.65
+maskTaperAngle=0.0
+halfTrench=false
+initialTrenchDepth=0.0
+
+# Execution
+numThreads=12
+numCycles=70
+saveEvery=5
+outputDir=examples/boschProcess/runs/physical70_deep_scallop
+logLevel=ERROR
+
+# Polymer handling
+persistentPolymerLayer=true
+stripPolymerEachCycle=false
+exportStrippedFinal=false
+
+# Numerics
+fluxEngine=CT
+raysPerPoint=900
+maxReflections=4
+maxBoundaryHits=128
+smoothingNeighbors=0
+coverageTolerance=1.0e-4
+coverageMaxIterations=12
+timeStepRatio=0.20
+adaptiveTimeStepping=true
+calculateIntermediateVelocities=false
+spatialScheme=LF_2
+
+# Dynamic aspect-ratio tracking
+useDynamicAspectRatio=true
+measurementProbeDepth=0.04
+measurementSamples=24
+minimumTrackedWidth=0.04
+
+# Fallback / proxy if dynamic tracking is disabled
+aspectRatioStart=0.0
+aspectRatioEnd=10.5
+neutralTransportDecay=0.095
+minNeutralFactor=0.32
+ionTransportDecay=0.045
+minIonFactor=0.66
+residenceGain=0.12
+residenceSaturationAR=5.0
+morphlexCompensationStart=1.00
+morphlexCompensationEnd=1.28
+passivationTrimStart=1.00
+passivationTrimEnd=0.93
+
+# Deposition step
+depTimeStart=1.20
+depTimeEnd=1.20
+depRateStart=0.0115
+depRateEnd=0.0100
+depStickingProbabilityStart=0.09
+depStickingProbabilityEnd=0.075
+depSourceExponentStart=1.0
+depSourceExponentEnd=1.0
+
+# Bottom clear step
+clearTimeStart=1.05
+clearTimeEnd=1.00
+clearPolyRateStart=-0.020
+clearPolyRateEnd=-0.0160
+clearSiRateStart=-0.0020
+clearSiRateEnd=-0.0012
+clearMaskRateStart=0.0
+clearMaskRateEnd=0.0
+clearStickingProbabilityStart=1.0
+clearStickingProbabilityEnd=1.0
+clearSourceExponentStart=1500
+clearSourceExponentEnd=820
+
+# Main etch step using SF6/C4F8
+etchTimeStart=1.45
+etchTimeEnd=1.55
+etchIonFluxStart=8.8
+etchIonFluxEnd=10.5
+etchantFluxStart=1500
+etchantFluxEnd=1100
+meanEnergyStart=118
+meanEnergyEnd=165
+sigmaEnergyStart=10
+sigmaEnergyEnd=12
+etchIonExponentStart=900
+etchIonExponentEnd=1300
+
+# Material / chemistry parameters
+betaESiStart=0.71
+betaESiEnd=0.66
+betaEMask=0.02
+betaEPolymerStart=0.020
+betaEPolymerEnd=0.033
+
+maskRho=500
+maskEthSp=20
+maskASp=0.0139
+maskBSp=9.3
+
+polymerRho=5.0
+polymerEthSp=15
+polymerASp=0.022
+polymerBSp=8.5
+polymerUsePolyCosThetaYield=true
+polymerA1=-0.26
+polymerA2=2.72
+polymerA3=-4.30
+polymerA4=1.95
+
+substrateRho=5.02
+substrateEthSp=20
+substrateEthIe=15
+substrateASp=0.0337
+substrateBSp=9.3
+substrateAIe=7.0
+substrateBIe=0.80
+substrateKSigma=250
+substrateBetaSigma=0.030
+
+# Ion angular model
+thetaRMinDeg=72
+thetaRMaxDeg=88
+ionMinAngleDeg=78
+ionInflectAngleDeg=88
+ionNL=10

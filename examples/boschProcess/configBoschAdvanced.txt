@@ -1,0 +1,126 @@
+# Advanced Bosch DRIE example for HAR trench work.
+# This recipe uses the built-in SF6/C4F8 etch physics and adds
+# separate deposition, breakthrough, and cleanup stages.
+
+# Units
+lengthUnit=um
+timeUnit=s
+
+# Geometry
+featureType=trench
+gridDelta=0.03
+xExtent=2.4
+yExtent=3.0
+
+trenchWidth=0.22
+initialTrenchDepth=0.0
+trenchTaperAngle=0.0
+maskHeight=1.1
+maskTaperAngle=0.0
+halfTrench=true
+
+# Global control
+numCycles=20
+numThreads=16
+useGPU=false
+fluxEngine=CT
+outputDir=examples/boschProcess/runs/advanced_har_trench
+saveEvery=1
+writeHullMeshes=false
+writeIntermediateProcessData=false
+cleanupStrayPoints=true
+logLevel=ERROR
+
+# Shared numerical controls
+raysPerPoint=4000
+maxReflections=6
+maxBoundaryHits=256
+smoothingNeighbors=2
+coverageTolerance=1.0e-4
+coverageMaxIterations=25
+timeStepRatio=0.18
+adaptiveTimeStepping=true
+calculateIntermediateVelocities=false
+
+# Deposition stage
+depTimeStart=2.8
+depTimeEnd=2.1
+depositionNeutralVelocityStart=1.15e-1
+depositionNeutralVelocityEnd=8.00e-2
+depositionIonVelocityStart=1.20e-2
+depositionIonVelocityEnd=2.00e-2
+depositionNeutralSticking=0.12
+depositionIonExponentStart=250
+depositionIonExponentEnd=450
+
+# Breakthrough / punch-through stage
+enableBreakthrough=true
+breakthroughTimeStart=0.30
+breakthroughTimeEnd=0.55
+breakthroughPolyDirectionalRateStart=-2.20e-1
+breakthroughPolyDirectionalRateEnd=-3.20e-1
+breakthroughPolyIsotropicRateStart=-8.00e-3
+breakthroughPolyIsotropicRateEnd=-1.20e-2
+breakthroughSiDirectionalRateStart=-6.00e-3
+breakthroughSiDirectionalRateEnd=-1.60e-2
+breakthroughSiIsotropicRateStart=0.0
+breakthroughSiIsotropicRateEnd=0.0
+
+# Main etch stage
+etchModel=sf6c4f8
+etchTimeStart=4.4
+etchTimeEnd=6.6
+
+# Fluxes are in 1e15 / cm^2 / s for the SF6/C4F8 model
+etchIonFluxStart=7.0
+etchIonFluxEnd=9.5
+etchantFluxStart=1800
+etchantFluxEnd=1150
+
+meanEnergyStart=110
+meanEnergyEnd=165
+sigmaEnergy=12
+etchIonExponentStart=700
+etchIonExponentEnd=1200
+
+betaESi=0.70
+betaEMask=0.02
+betaEPolymer=0.03
+
+substrateAIe=7.5
+substrateBIe=0.82
+substrateKSigma=280
+substrateBetaSigma=3.5e-2
+
+polymerUsePolyCosThetaYield=true
+polymerEthSp=15
+polymerASp=2.2e-2
+polymerBSp=8.5
+polymerA1=-0.26
+polymerA2=2.72
+polymerA3=-4.30
+polymerA4=1.95
+
+thetaRMinDeg=72
+thetaRMaxDeg=89
+ionMinAngleDeg=80
+ionInflectAngleDeg=89
+ionNL=12
+
+# Optional cleanup stage for late-cycle polymer thinning
+enableCleanup=true
+cleanupTimeStart=0.25
+cleanupTimeEnd=0.55
+cleanupPolyDirectionalRateStart=-7.00e-2
+cleanupPolyDirectionalRateEnd=-1.25e-1
+cleanupPolyIsotropicRateStart=-8.00e-3
+cleanupPolyIsotropicRateEnd=-1.60e-2
+cleanupSiDirectionalRateStart=-2.50e-3
+cleanupSiDirectionalRateEnd=-8.00e-3
+
+# Legacy compatibility notes:
+# 1. Set etchModel=legacy to use the old alpha/beta + Flux_* rate-function mode.
+# 2. In legacy mode you can still provide:
+#    Flux_ionE, Flux_neuE, alphaPoly, alphaSubs, alphaMask, betaPoly, betaSubs, betaMask
+# 3. Hole geometries are also supported:
+#    featureType=hole, holeRadius=..., holeShape=Full|Half|Quarter

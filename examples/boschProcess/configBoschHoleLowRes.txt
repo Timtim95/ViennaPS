@@ -1,0 +1,108 @@
+# Low-resolution Bosch hole calibration case.
+# Goal: get qualitatively sane geometry first, then increase fidelity.
+
+# Units
+lengthUnit=um
+timeUnit=s
+
+# Geometry
+featureType=hole
+gridDelta=0.05
+xExtent=1.2
+yExtent=1.2
+
+holeRadius=0.28
+initialHoleDepth=0.0
+holeTaperAngle=0.0
+maskHeight=0.6
+maskTaperAngle=0.0
+holeShape=Quarter
+
+# Global control
+numCycles=5
+numThreads=8
+useGPU=false
+fluxEngine=CT
+outputDir=examples/boschProcess/runs/hole_lowres
+saveEvery=1
+writeHullMeshes=false
+writeIntermediateProcessData=false
+cleanupStrayPoints=true
+logLevel=ERROR
+
+# Numerical controls
+raysPerPoint=400
+maxReflections=4
+maxBoundaryHits=96
+smoothingNeighbors=1
+coverageTolerance=5.0e-4
+coverageMaxIterations=10
+timeStepRatio=0.20
+adaptiveTimeStepping=true
+calculateIntermediateVelocities=false
+
+# Deposition stage
+depTimeStart=0.10
+depTimeEnd=0.08
+depositionNeutralVelocityStart=7.00e-2
+depositionNeutralVelocityEnd=5.00e-2
+depositionIonVelocityStart=8.00e-3
+depositionIonVelocityEnd=1.20e-2
+depositionNeutralSticking=0.10
+depositionIonExponentStart=220
+depositionIonExponentEnd=350
+
+# Breakthrough / punch-through stage
+enableBreakthrough=true
+breakthroughTimeStart=0.04
+breakthroughTimeEnd=0.08
+breakthroughPolyDirectionalRateStart=-1.60e-1
+breakthroughPolyDirectionalRateEnd=-2.40e-1
+breakthroughPolyIsotropicRateStart=-4.00e-3
+breakthroughPolyIsotropicRateEnd=-8.00e-3
+breakthroughSiDirectionalRateStart=-2.00e-3
+breakthroughSiDirectionalRateEnd=-6.00e-3
+breakthroughSiIsotropicRateStart=0.0
+breakthroughSiIsotropicRateEnd=0.0
+
+# Main etch stage
+etchModel=sf6c4f8
+etchTimeStart=1.8
+etchTimeEnd=2.6
+etchIonFluxStart=6.0
+etchIonFluxEnd=7.5
+etchantFluxStart=1400
+etchantFluxEnd=1100
+
+meanEnergyStart=100
+meanEnergyEnd=135
+sigmaEnergy=10
+etchIonExponentStart=600
+etchIonExponentEnd=900
+
+betaESi=0.70
+betaEMask=0.02
+betaEPolymer=0.025
+
+substrateAIe=7.0
+substrateBIe=0.80
+substrateKSigma=240
+substrateBetaSigma=3.0e-2
+
+polymerUsePolyCosThetaYield=true
+polymerEthSp=15
+polymerASp=2.2e-2
+polymerBSp=8.5
+polymerA1=-0.26
+polymerA2=2.72
+polymerA3=-4.30
+polymerA4=1.95
+
+thetaRMinDeg=72
+thetaRMaxDeg=88
+ionMinAngleDeg=78
+ionInflectAngleDeg=88
+ionNL=10
+
+# Keep the first geometry pass simple.
+enableCleanup=false

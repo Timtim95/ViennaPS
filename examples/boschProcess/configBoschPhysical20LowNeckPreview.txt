@@ -1,0 +1,144 @@
+# 20-cycle preview recipe tuned to reduce polymer necking while pushing
+# depth with a more bottom-favored Bosch cycle.
+#
+# Relative to configBoschPhysical20LowTaperPreview.txt this recipe:
+# - reduces net passivation carryover
+# - strengthens bottom-clear polymer removal
+# - lengthens and hardens the anisotropic etch pulse
+# The goal is deeper advance with a less pinched throat.
+
+# Units
+lengthUnit=um
+timeUnit=s
+
+# Geometry
+gridDelta=0.02
+xExtent=2.0
+yExtent=16.0
+trenchWidth=0.55
+maskHeight=0.65
+maskTaperAngle=0.0
+halfTrench=false
+initialTrenchDepth=0.0
+
+# Execution
+numThreads=12
+numCycles=20
+saveEvery=2
+outputDir=examples/boschProcess/runs/physical20_low_neck_preview
+logLevel=ERROR
+
+# Polymer handling
+persistentPolymerLayer=true
+stripPolymerEachCycle=false
+exportStrippedFinal=false
+
+# Numerics
+fluxEngine=CT
+raysPerPoint=900
+maxReflections=4
+maxBoundaryHits=128
+smoothingNeighbors=0
+coverageTolerance=1.0e-4
+coverageMaxIterations=12
+timeStepRatio=0.20
+adaptiveTimeStepping=true
+calculateIntermediateVelocities=false
+spatialScheme=LF_2
+
+# Dynamic aspect-ratio tracking
+useDynamicAspectRatio=true
+measurementProbeDepth=0.04
+measurementSamples=28
+minimumTrackedWidth=0.04
+
+# Fallback / proxy if dynamic tracking is disabled
+aspectRatioStart=0.0
+aspectRatioEnd=18.0
+neutralTransportDecay=0.110
+minNeutralFactor=0.18
+ionTransportDecay=0.020
+minIonFactor=0.82
+residenceGain=0.08
+residenceSaturationAR=6.5
+morphlexCompensationStart=1.00
+morphlexCompensationEnd=1.38
+passivationTrimStart=1.00
+passivationTrimEnd=0.60
+
+# Deposition step
+depTimeStart=0.95
+depTimeEnd=0.85
+depRateStart=0.0086
+depRateEnd=0.0058
+depStickingProbabilityStart=0.070
+depStickingProbabilityEnd=0.050
+depSourceExponentStart=1.0
+depSourceExponentEnd=1.0
+
+# Bottom clear step
+clearTimeStart=1.10
+clearTimeEnd=1.00
+clearPolyRateStart=-0.0235
+clearPolyRateEnd=-0.0205
+clearSiRateStart=-0.0012
+clearSiRateEnd=-0.0008
+clearMaskRateStart=0.0
+clearMaskRateEnd=0.0
+clearStickingProbabilityStart=1.0
+clearStickingProbabilityEnd=1.0
+clearSourceExponentStart=1550
+clearSourceExponentEnd=1000
+
+# Main etch step using SF6/C4F8
+etchTimeStart=2.00
+etchTimeEnd=2.20
+etchIonFluxStart=11.2
+etchIonFluxEnd=12.8
+etchantFluxStart=1280
+etchantFluxEnd=860
+meanEnergyStart=140
+meanEnergyEnd=200
+sigmaEnergyStart=10
+sigmaEnergyEnd=12
+etchIonExponentStart=1400
+etchIonExponentEnd=2200
+
+# Material / chemistry parameters
+betaESiStart=0.68
+betaESiEnd=0.62
+betaEMask=0.02
+betaEPolymerStart=0.021
+betaEPolymerEnd=0.030
+
+maskRho=500
+maskEthSp=20
+maskASp=0.0139
+maskBSp=9.3
+
+polymerRho=5.0
+polymerEthSp=15
+polymerASp=0.022
+polymerBSp=8.5
+polymerUsePolyCosThetaYield=true
+polymerA1=-0.26
+polymerA2=2.72
+polymerA3=-4.30
+polymerA4=1.95
+
+substrateRho=5.02
+substrateEthSp=20
+substrateEthIe=15
+substrateASp=0.0337
+substrateBSp=9.3
+substrateAIe=7.0
+substrateBIe=0.80
+substrateKSigma=250
+substrateBetaSigma=0.030
+
+# Ion angular model
+thetaRMinDeg=74
+thetaRMaxDeg=88
+ionMinAngleDeg=81
+ionInflectAngleDeg=88
+ionNL=10
