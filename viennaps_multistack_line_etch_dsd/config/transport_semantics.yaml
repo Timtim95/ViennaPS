@@ -1,0 +1,54 @@
+transport_semantics_version: 0.1
+scope: native ViennaPS transport observability fields from Process.calculateFlux()
+status: audit scaffolding; field meanings and units are not yet fully verified
+
+fields:
+  ionSputterFlux:
+    meaning_verified: false
+    units_verified: false
+    normalization_verified: false
+    current_interpretation: native flux field associated with ion sputter contribution; verify by ionFlux and energy sweeps
+  ionEnhancedFlux:
+    meaning_verified: false
+    units_verified: false
+    normalization_verified: false
+    current_interpretation: native flux field associated with ion-enhanced chemical contribution; verify by ionFlux, etchantFlux, and material sweeps
+  ionpeFlux:
+    meaning_verified: false
+    units_verified: false
+    normalization_verified: false
+    current_interpretation: native coupled ion/polymer or ion-enhanced passivation-related field; do not assume semantics before audit
+  etchantFlux:
+    meaning_verified: partially
+    units_verified: false
+    normalization_verified: false
+    current_interpretation: native neutral etchant flux field; verify scaling against process.etchantFlux
+  polyFlux:
+    meaning_verified: partially
+    units_verified: false
+    normalization_verified: false
+    current_interpretation: native polymer/passivation precursor flux field; verify scaling against process.passivationFlux
+  MaterialIds:
+    meaning_verified: true
+    units_verified: true
+    normalization_verified: true
+    current_interpretation: native material ID attached to flux mesh samples/cells
+  Normals:
+    meaning_verified: true
+    units_verified: true
+    normalization_verified: true
+    current_interpretation: native surface normal vectors on the flux mesh
+
+audit_requirements:
+  vary_one_knob_at_a_time: true
+  record_native_flux_labels: true
+  record_unweighted_integrals: true
+  record_bottom_sidewall_ratios: true
+  record_histograms: true
+  compare_rays_per_point: true
+  compare_max_reflections: true
+
+warnings:
+  - Do not use these fields as calibrated physical units until units and normalization are verified.
+  - Do not add ARDE, charging, taper, or bow forcing based on field names alone.
+  - Prefer native observable transport and measured calibration data over profile aesthetics.

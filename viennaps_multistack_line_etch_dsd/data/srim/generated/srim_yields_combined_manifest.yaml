@@ -1,0 +1,12 @@
+mode: srim_sputter_yield_import
+import_dir: C:\SRIM\SRIM Outputs
+source_file_count: 0
+row_count: 0
+outputs:
+  combined_srim_yield_csv: C:\ViennaPS-src\viennaps_multistack_line_etch_dsd\data\srim\generated\srim_yields_combined.csv
+  summary_csv: C:\ViennaPS-src\viennaps_multistack_line_etch_dsd\data\srim\generated\srim_yields_combined_summary.csv
+  validation_issues_csv: C:\ViennaPS-src\viennaps_multistack_line_etch_dsd\data\srim\generated\srim_yields_combined_validation_issues.csv
+guardrails:
+- Only canonical CSV files with required sputter-yield columns are imported.
+- SRIM output parsing is intentionally conservative until actual generated files are
+  inspected.

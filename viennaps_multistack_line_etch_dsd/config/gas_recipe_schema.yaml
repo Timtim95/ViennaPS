@@ -1,0 +1,166 @@
+schema_version: 0.1
+description: >
+  Gas recipe interchange schema for tool-aligned oxide etch studies. This
+  separates user/tool recipe settings from reduced plasma-state variables and
+  native ViennaPS inputs. It is not a reactor chemistry solver.
+
+required_sections:
+  - metadata
+  - tool_context
+  - recipe_steps
+  - derived_recipe_features
+  - mapping_targets
+
+metadata:
+  schema_version: 0.1
+  recipe_id: null
+  recipe_family: fluorocarbon_oxide_etch
+  source_type: user_recipe
+  source_quality: uncalibrated_prior
+  notes: []
+
+tool_context:
+  tool_profile_id: null
+  tool_vendor: null
+  tool_model: null
+  reactor_type: ICP_RIE
+  wafer_size_mm: null
+  chamber_volume_L: null
+  pumping_speed_L_s: null
+  pressure_control: APC
+  backside_cooling:
+    helium_pressure_Torr: null
+    helium_flow_sccm: null
+  chuck_temperature_C: null
+
+recipe_steps:
+  - step_id: main_etch
+    duration_s: null
+    endpoint_mode: oxide_to_silicon
+    pressure_mTorr:
+      setpoint: null
+      strike: null
+      ramp_s: null
+    powers:
+      source_power_W: null
+      bias_power_W: null
+      rf_power_W: null
+      dc_bias_V: null
+      frequency_source_MHz: null
+      frequency_bias_MHz: null
+    gases:
+      CF4_sccm: 0.0
+      CHF3_sccm: 0.0
+      C4F6_sccm: 0.0
+      C4F8_sccm: 0.0
+      Ar_sccm: 0.0
+      N2_sccm: 0.0
+      O2_sccm: 0.0
+      He_sccm: 0.0
+      other: []
+    optional_diagnostics:
+      OES_enabled: false
+      endpoint_channel: null
+      measured_dc_bias_V: null
+      reflected_power_W: null
+
+gas_species_catalog:
+  CF4:
+    role: F_rich_etchant
+    expected_effects:
+      - increases F-rich chemical etch tendency
+      - tends to reduce polymerizing character relative to heavier fluorocarbons
+      - can increase SiARC attack depending on material composition
+  CHF3:
+    role: hydrogenated_fluorocarbon_polymerizing_etchant
+    expected_effects:
+      - increases fluorocarbon passivation/polymer tendency
+      - can improve oxide-to-silicon selectivity by suppressing silicon etch
+      - may slow oxide clear if passivation dominates
+  C4F6:
+    role: high_polymer_precursor
+    expected_effects:
+      - strong passivation/polymer precursor candidate
+      - useful for profile control and sidewall protection priors
+      - requires reduced chemistry calibration before predictive use
+  C4F8:
+    role: high_polymer_precursor
+    expected_effects:
+      - strong polymer precursor candidate
+      - often used where sidewall passivation is desired
+      - may require higher source power or different plasma conditions than CF4
+  Ar:
+    role: inert_diluent_and_sputter_ion_source
+    expected_effects:
+      - increases physical sputter contribution
+      - can increase mask erosion and silicon gouge under high bias
+      - helps separate ion bombardment from fluorocarbon chemistry
+  N2:
+    role: chemistry_modifier
+    expected_effects:
+      - can modify polymer/passivation and optical emission behavior
+      - treated as calibration prior until measured for the target tool
+  O2:
+    role: oxygen_balance_or_ash_component
+    expected_effects:
+      - can consume carbon-rich polymer
+      - can shift fluorocarbon balance toward less passivation
+      - must be calibrated carefully for SOC/SiARC stacks
+  He:
+    role: backside_cooling_or_carrier
+    expected_effects:
+      - usually a thermal boundary condition rather than etch chemistry
+
+derived_recipe_features:
+  total_flow_sccm: null
+  residence_time_proxy_s: null
+  pressure_flow_ratio_mTorr_per_sccm: null
+  source_power_per_total_flow_W_per_sccm: null
+  bias_power_per_total_flow_W_per_sccm: null
+  CF4_fraction: null
+  CHF3_fraction: null
+  C4F6_fraction: null
+  C4F8_fraction: null
+  Ar_fraction: null
+  N2_fraction: null
+  O2_fraction: null
+  CHF3_CF4_ratio: null
+  heavy_fluorocarbon_to_CF4_ratio: null
+  polymerization_index_prior: null
+  F_available_index_prior: null
+  Ar_sputter_index_prior: null
+  pressure_scattering_index_prior: null
+
+mapping_targets:
+  plasma_state_schema: config/plasma_state_schema.yaml
+  native_viennaps_inputs:
+    ionFlux: null
+    etchantFlux: null
+    passivationFlux: null
+    meanEnergy_eV: null
+    sigmaEnergy_eV: null
+    ionExponent: null
+  material_response_priors:
+    SiO2_selectivity_basis: prior
+    Si_selectivity_basis: prior
+    SOC_selectivity_basis: prior
+    SiARC_selectivity_basis: prior
+    Polymer_basis: native_viennaps_fluorocarbon_model_plus_prior
+
+validation_policy:
+  hard_errors:
+    - negative_flow
+    - negative_pressure
+    - negative_power
+    - gas_not_in_tool_profile
+  warnings:
+    - pressure_outside_tool_profile
+    - power_outside_tool_profile
+    - flow_outside_tool_profile
+    - unsupported_gas_for_reactor
+    - missing_dc_bias_or_bias_power
+    - missing_temperature_or_backside_helium
+  notes:
+    - Tool ranges constrain plausible recipes but do not determine plasma state by themselves.
+    - Public tool specs are capability bounds; measured tool logs should override them.
+    - Derived features are priors for reduced plasma-state mapping, not physical truth.

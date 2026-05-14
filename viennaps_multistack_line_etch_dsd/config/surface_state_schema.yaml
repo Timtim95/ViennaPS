@@ -1,0 +1,63 @@
+schema_version: 0.1
+description: >
+  Observational surface-state interface for fluorocarbon etch studies. Surface
+  state variables are exported from native transport/coverage observables and
+  reduced priors. They are not geometry forcing terms in this version.
+
+required_sections:
+  - metadata
+  - variables
+  - coupling_guardrails
+
+metadata:
+  mode: surface_state_observational_interface
+  native_geometry_driver: ViennaPS Process.apply
+  geometry_forcing_enabled: false
+  source_status: native_transport_derived_or_placeholder
+
+variables:
+  polymer_surface_fraction:
+    units: fraction
+    allowed_range: [0.0, 1.0]
+    status: observable_proxy
+    note: Proxy derived from native polyFlux versus ion/etchant flux balance.
+  fluorinated_fraction:
+    units: fraction
+    allowed_range: [0.0, 1.0]
+    status: observable_proxy
+    note: Proxy derived from etchantFlux relative to passivation flux.
+  oxidized_fraction:
+    units: fraction
+    allowed_range: [0.0, 1.0]
+    status: material_prior_placeholder
+    note: Material identity proxy, not a solved surface oxidation model.
+  adsorbed_neutral_fraction:
+    units: fraction
+    allowed_range: [0.0, 1.0]
+    status: observable_proxy
+    note: Proxy derived from neutral/etchant exposure.
+  ion_activated_fraction:
+    units: fraction
+    allowed_range: [0.0, 1.0]
+    status: observable_proxy
+    note: Proxy derived from native ionEnhancedFlux.
+  local_passivation_thickness_proxy_nm:
+    units: nm
+    allowed_range: [0.0, null]
+    status: proxy_not_calibrated
+    note: Operational proxy only; not a measured polymer film thickness.
+  charging_sheath_correction:
+    units: dimensionless
+    allowed_range: [null, null]
+    status: placeholder
+    note: Reserved for future reduced charging/sheath corrections.
+  surface_temperature_C:
+    units: C
+    allowed_range: [null, null]
+    status: placeholder
+    note: Reserved for future thermal coupling or measured temperature input.
+
+coupling_guardrails:
+  - Surface state does not alter native ViennaPS geometry in this version.
+  - Values are exported for explanation, calibration, and future fitted correction layers.
+  - Charging and sheath entries are placeholders until a separate validated model is added.

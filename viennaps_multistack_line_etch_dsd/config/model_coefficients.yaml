@@ -1,0 +1,75 @@
+normalization:
+  RF_power:
+    center: 600
+    half_range: 100
+  pressure_mTorr:
+    center: 25
+    half_range: 5
+  Ar:
+    center: 55
+    half_range: 45
+  bias:
+    center: 55
+    half_range: 45
+  N2:
+    center: 10
+    half_range: 10
+  CHF3_CF4_ratio:
+    center: 1.25
+    half_range: 0.5
+
+iedf:
+  E0_eV: 20
+  k_bias_eV_per_bias_unit: 2.0
+  k_rf_norm_eV: 15
+  pressure_energy_loss_per_norm: 0.08
+  sigma_base_eV: 20
+  sigma_fraction_of_mean: 0.20
+  sigma_pressure_eV_per_norm: 8
+  use_bimodal: true
+
+iadf:
+  base_sigma_deg: 7
+  pressure_sigma_deg_per_norm: 4
+  min_sigma_deg: 2
+  max_sigma_deg: 18
+
+flux:
+  ion_flux_base: 1.0
+  rf_flux_gain_per_norm: 0.40
+  pressure_flux_loss_per_norm: 0.05
+
+chemistry:
+  cf4_rich_oxide_gain_per_negative_ratio_norm: 0.25
+  chf3_passivation_gain_per_ratio_norm: 0.50
+  n2_passivation_gain_per_norm: 0.15
+  n2_etch_inhibition_per_norm: 0.10
+  isotropic_gain_cf4_rich: 0.25
+
+sputter:
+  ar_sputter_gain_per_norm: 0.50
+  bias_sputter_gain_per_norm: 0.35
+  energy_threshold_eV: 50
+  energy_yield_exponent: 0.5
+
+charging:
+  enabled: true
+  dielectric_factor: 1.0
+  neutralization_pressure_gain: 0.20
+  n2_neutralization_gain: 0.10
+  risk_scale: 1.0
+
+profile:
+  sidewall_passivation_strength: 0.50
+  microtrench_ar_gain: 0.50
+  microtrench_bias_gain: 0.50
+  microtrench_ar_sputter_gain: 0.50
+
+scoring:
+  oxide_clear_weight: 3.0
+  verticality_weight: 2.0
+  mask_survival_weight: 2.0
+  silicon_gouge_penalty: 3.0
+  bow_penalty: 2.0
+  microtrench_penalty: 1.5
+  charging_penalty: 1.0

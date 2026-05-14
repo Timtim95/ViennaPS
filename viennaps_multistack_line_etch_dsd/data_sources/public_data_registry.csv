@@ -1,0 +1,6 @@
+source_id,source_type,title,authors,year,url_or_doi,license_or_access,source_quality,chemistry,materials,tool_type,pressure_mTorr,RF_power_W,bias_power_W,dc_bias_V,gas_flows_sccm,temperature_C,has_etch_rates,has_profile_data,has_oes_data,has_cross_sections,notes
+seed_fc_oxide_numeric,seed_placeholder,,,,,,A,,,,,,,,,FALSE,FALSE,FALSE,FALSE,Populate with same-chemistry numerical fluorocarbon oxide etch source.
+seed_fc_oxide_profile,seed_placeholder,,,,,,B,,,,,,,,,FALSE,FALSE,FALSE,FALSE,Populate with fluorocarbon oxide profile source that includes images or sidewall data.
+seed_foundational_review,seed_placeholder,,,,,,C,,,,,,,,,FALSE,FALSE,FALSE,FALSE,Populate with qualitative fluorocarbon oxide etch review or process-trend source.
+seed_cross_sections,seed_placeholder,,,,,,D,,,,,,,,,FALSE,FALSE,FALSE,TRUE,Populate with plasma cross-section source such as LXCat or background kinetics references.
+seed_oes_reference,seed_placeholder,,,,,,D,,,,,,,,,FALSE,FALSE,TRUE,FALSE,Populate with OES or actinometry reference source for endpoint features.

@@ -1,0 +1,22 @@
+# Runtime outputs are intentionally not tracked by default.
+# Use docs/simulation_packages/*/stage_selected_artifacts.ps1 and GitHub
+# Releases or Git LFS for selected heavy ParaView artifacts.
+runs/*
+!runs/.gitkeep
+results/*
+!results/.gitkeep
+release_artifacts/
+
+# ParaView / VTK artifacts can be very large.
+*.vtp
+*.vtu
+*.pvd
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local scratch
+.DS_Store
+Thumbs.db

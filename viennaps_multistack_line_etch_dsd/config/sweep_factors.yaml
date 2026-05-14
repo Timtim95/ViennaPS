@@ -1,0 +1,29 @@
+factors:
+  N2:
+    low: 0
+    center: 10
+    high: 20
+  CHF3_CF4_ratio:
+    low: 0.75
+    center: 1.25
+    high: 1.75
+  RF_power:
+    low: 500
+    center: 600
+    high: 700
+  pressure_mTorr:
+    low: 20
+    center: 25
+    high: 30
+  Ar:
+    low: 20
+    center: 55
+    high: 100
+  bias:
+    low: 10
+    center: 55
+    high: 100
+
+design:
+  target_runs: 17
+  include_center_repeats: true

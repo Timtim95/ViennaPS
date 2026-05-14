@@ -1,0 +1,73 @@
+schema_version: 0.1
+description: >
+  Offline chemistry interchange schema for future LXCat, CRANE, RePlaChem, OES,
+  and sheath/charging adapters. This schema is import-oriented and deliberately
+  does not live-couple external chemistry solvers to ViennaPS.
+
+species_schema:
+  required_fields:
+    - species
+    - charge
+    - role
+    - source
+  optional_fields:
+    - density_cm3
+    - flux_proxy
+    - rate_coefficient_cm3_s
+    - uncertainty
+    - physics_confidence
+  roles:
+    - ion
+    - radical
+    - neutral
+    - polymer_precursor
+    - diagnostic_emitter
+
+reaction_schema:
+  required_fields:
+    - reaction_id
+    - reactants
+    - products
+    - process_type
+    - source
+  optional_fields:
+    - threshold_eV
+    - rate_expression
+    - rate_coefficient
+    - lxcat_cross_section_id
+    - physics_confidence
+
+cross_section_metadata_schema:
+  required_fields:
+    - source
+    - target_species
+    - process_type
+    - energy_units
+    - cross_section_units
+  optional_fields:
+    - energy_grid
+    - cross_section_values
+    - database
+    - citation
+    - license_or_access
+
+offline_output_schema:
+  required_fields:
+    - source_tool
+    - source_file
+    - species_outputs
+    - reaction_rate_outputs
+    - reduced_plasma_state_mapping
+  supported_source_tools:
+    - LXCat
+    - CRANE
+    - RePlaChem
+    - OES_user_inference
+    - manual_prior
+
+guardrails:
+  - ViennaPS remains the feature-scale geometry and transport kernel.
+  - CRANE/MOOSE outputs are imported offline only.
+  - LXCat informs electron-impact priors and does not directly drive geometry.
+  - RePlaChem is deferred until large reaction mechanisms exist.
+  - MOOSE/Zapdos are future-tier only.

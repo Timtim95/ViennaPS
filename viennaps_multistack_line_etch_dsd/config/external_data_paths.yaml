@@ -1,0 +1,32 @@
+schema_version: 0.1
+description: >
+  Local external data roots used by this workstation. These paths are not
+  copied into the repository; they are scanned or imported by explicit commands.
+
+srim:
+  output_roots:
+    - C:\SRIM Outputs
+    - C:\SRIM\SRIM Outputs
+  install_or_data_roots:
+    - C:\SRIM
+    - C:\Data
+  canonical_project_table_dir: data/srim
+  expected_output_patterns:
+    - "*.csv"
+    - "*.txt"
+    - "*.dat"
+    - "*.out"
+    - "*.rtf"
+  known_srim_install_markers:
+    - ATOMDATA
+    - Compound.dat
+    - SCOEF03.dat
+    - SNUC03.dat
+    - TRIM.cfg
+    - VERSION
+
+notes:
+  - C:\Data appears to be a SRIM data/install directory, not a generated sputter-yield table folder.
+  - C:\SRIM Outputs and C:\SRIM\SRIM Outputs are accepted generated-output drop locations for future TRIM/SRIM exports.
+  - C:\SRIM is scanned for install markers only; built-in SRIM data files are not generated sputter-yield tables.
+  - Keep generated SRIM angle-energy tables traceable before importing into data/srim/*.csv.

@@ -1,0 +1,49 @@
+profiles:
+  screening_fast:
+    purpose: Low-cost native transport screening and branch selection.
+    solver:
+      num_threads: auto
+      flux_engine: AUTO
+      rays_per_point: 20
+      max_reflections: 1
+    exports:
+      save_hull: true
+      save_volume: false
+    metrics:
+      x_samples_per_window: 17
+
+  microtrench_probe:
+    purpose: Moderate-cost native sputter/reflection/passivation probes.
+    solver:
+      num_threads: auto
+      flux_engine: AUTO
+      rays_per_point: 40
+      max_reflections: 1
+    exports:
+      save_hull: true
+      save_volume: false
+    metrics:
+      x_samples_per_window: 31
+
+  confirmation_2d:
+    purpose: Higher-ray confirmation for selected runs only.
+    solver:
+      num_threads: auto
+      flux_engine: AUTO
+      rays_per_point: 120
+      max_reflections: 2
+    exports:
+      save_hull: true
+      save_volume: true
+    metrics:
+      x_samples_per_window: 41
+
+  exploratory_3d:
+    purpose: Short true d3 checks after 2D signals justify them.
+    solver:
+      num_threads: auto
+      flux_engine: AUTO
+      rays_per_point: 20
+      max_reflections: 1
+    exports:
+      save_volume: false

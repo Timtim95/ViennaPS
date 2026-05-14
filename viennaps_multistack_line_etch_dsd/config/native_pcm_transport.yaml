@@ -1,0 +1,359 @@
+units:
+  length: nm
+  time: s
+
+geometry:
+  dimension: 2
+  grid_delta_nm: 4.0
+  domain_width_nm: 6000.0
+  field_sampling_margin_nm: 12.0
+  default_layout: representative_mix
+  layouts:
+    representative_mix:
+      description: Representative PCM line-tone domain for dense, semi-dense, isolated, open-field, and pitch-transition transport.
+      features:
+        - feature_id: dense80_l1
+          group: dense80
+          role: dense_array
+          center_nm: -2580.0
+          width_nm: 80.0
+        - feature_id: dense80_l2
+          group: dense80
+          role: dense_array
+          center_nm: -2420.0
+          width_nm: 80.0
+        - feature_id: dense80_l3
+          group: dense80
+          role: dense_array
+          center_nm: -2260.0
+          width_nm: 80.0
+        - feature_id: dense80_l4
+          group: dense80
+          role: dense_array
+          center_nm: -2100.0
+          width_nm: 80.0
+        - feature_id: dense120_l1
+          group: dense120
+          role: dense_array
+          center_nm: -1640.0
+          width_nm: 120.0
+        - feature_id: dense120_l2
+          group: dense120
+          role: dense_array
+          center_nm: -1400.0
+          width_nm: 120.0
+        - feature_id: dense120_l3
+          group: dense120
+          role: dense_array
+          center_nm: -1160.0
+          width_nm: 120.0
+        - feature_id: transition_80
+          group: transition
+          role: pitch_transition
+          center_nm: -730.0
+          width_nm: 80.0
+        - feature_id: transition_120
+          group: transition
+          role: pitch_transition
+          center_nm: -500.0
+          width_nm: 120.0
+        - feature_id: transition_250
+          group: transition
+          role: pitch_transition
+          center_nm: -210.0
+          width_nm: 250.0
+        - feature_id: semi250_l1
+          group: semi250
+          role: semi_dense_array
+          center_nm: 500.0
+          width_nm: 250.0
+        - feature_id: semi250_l2
+          group: semi250
+          role: semi_dense_array
+          center_nm: 1000.0
+          width_nm: 250.0
+        - feature_id: iso80_l1
+          group: isolated80
+          role: isolated_line
+          center_nm: 1700.0
+          width_nm: 80.0
+        - feature_id: iso120_l1
+          group: isolated120
+          role: isolated_line
+          center_nm: 2350.0
+          width_nm: 120.0
+      sample_windows:
+        - window_id: dense80_gap1
+          group: dense80
+          role: dense_gap
+          left_nm: -2540.0
+          right_nm: -2460.0
+        - window_id: dense80_gap2
+          group: dense80
+          role: dense_gap
+          left_nm: -2380.0
+          right_nm: -2300.0
+        - window_id: dense80_gap3
+          group: dense80
+          role: dense_gap
+          left_nm: -2220.0
+          right_nm: -2140.0
+        - window_id: dense120_gap1
+          group: dense120
+          role: dense_gap
+          left_nm: -1580.0
+          right_nm: -1460.0
+        - window_id: dense120_gap2
+          group: dense120
+          role: dense_gap
+          left_nm: -1340.0
+          right_nm: -1220.0
+        - window_id: transition_gap1
+          group: transition
+          role: pitch_transition_gap
+          left_nm: -690.0
+          right_nm: -560.0
+        - window_id: transition_gap2
+          group: transition
+          role: pitch_transition_gap
+          left_nm: -440.0
+          right_nm: -335.0
+        - window_id: semi250_gap1
+          group: semi250
+          role: semi_dense_gap
+          left_nm: 625.0
+          right_nm: 875.0
+        - window_id: iso80_left_open
+          group: isolated80
+          role: isolated_open_field
+          left_nm: 1300.0
+          right_nm: 1660.0
+        - window_id: iso80_right_open
+          group: isolated80
+          role: isolated_open_field
+          left_nm: 1740.0
+          right_nm: 2050.0
+        - window_id: iso120_left_open
+          group: isolated120
+          role: isolated_open_field
+          left_nm: 2050.0
+          right_nm: 2290.0
+        - window_id: open_field_right
+          group: open_field
+          role: high_clear_area
+          left_nm: 2460.0
+          right_nm: 2900.0
+    pitch_refinement:
+      description: Smaller follow-up PCM domain focused on pitch-dependent dense/isolated divergence.
+      features:
+        - feature_id: dense80_l1
+          group: dense80
+          role: dense_array
+          center_nm: -2500.0
+          width_nm: 80.0
+        - feature_id: dense80_l2
+          group: dense80
+          role: dense_array
+          center_nm: -2340.0
+          width_nm: 80.0
+        - feature_id: dense80_l3
+          group: dense80
+          role: dense_array
+          center_nm: -2180.0
+          width_nm: 80.0
+        - feature_id: dense120_l1
+          group: dense120
+          role: dense_array
+          center_nm: -1700.0
+          width_nm: 120.0
+        - feature_id: dense120_l2
+          group: dense120
+          role: dense_array
+          center_nm: -1460.0
+          width_nm: 120.0
+        - feature_id: semi250_l1
+          group: semi250
+          role: semi_dense_array
+          center_nm: -850.0
+          width_nm: 250.0
+        - feature_id: semi250_l2
+          group: semi250
+          role: semi_dense_array
+          center_nm: -350.0
+          width_nm: 250.0
+        - feature_id: pitch500_l1
+          group: pitch500
+          role: pitch_refinement
+          center_nm: 400.0
+          width_nm: 250.0
+        - feature_id: pitch500_l2
+          group: pitch500
+          role: pitch_refinement
+          center_nm: 1150.0
+          width_nm: 250.0
+        - feature_id: iso80_l1
+          group: isolated80
+          role: isolated_line
+          center_nm: 1850.0
+          width_nm: 80.0
+        - feature_id: iso120_l1
+          group: isolated120
+          role: isolated_line
+          center_nm: 2450.0
+          width_nm: 120.0
+      sample_windows:
+        - window_id: dense80_gap1
+          group: dense80
+          role: dense_gap
+          left_nm: -2460.0
+          right_nm: -2380.0
+        - window_id: dense80_gap2
+          group: dense80
+          role: dense_gap
+          left_nm: -2300.0
+          right_nm: -2220.0
+        - window_id: dense120_gap1
+          group: dense120
+          role: dense_gap
+          left_nm: -1640.0
+          right_nm: -1520.0
+        - window_id: semi250_gap1
+          group: semi250
+          role: semi_dense_gap
+          left_nm: -725.0
+          right_nm: -475.0
+        - window_id: pitch500_gap1
+          group: pitch500
+          role: pitch_refinement_gap
+          left_nm: 525.0
+          right_nm: 1025.0
+        - window_id: iso80_open
+          group: isolated80
+          role: isolated_open_field
+          left_nm: 1400.0
+          right_nm: 1810.0
+        - window_id: open_field_right
+          group: open_field
+          role: high_clear_area
+          left_nm: 2510.0
+          right_nm: 2900.0
+
+    microtrench_isolated80:
+      description: Focused small-domain 80 nm protected line for sidewall-adjacent silicon gouge and microtrench probes.
+      features:
+        - feature_id: iso80_center
+          group: isolated80
+          role: isolated_line
+          center_nm: 0.0
+          width_nm: 80.0
+      sample_windows:
+        - window_id: iso80_left_field
+          group: isolated80
+          role: isolated_open_field
+          left_nm: -520.0
+          right_nm: -40.0
+        - window_id: iso80_right_field
+          group: isolated80
+          role: isolated_open_field
+          left_nm: 40.0
+          right_nm: 520.0
+
+stack:
+  silicon_buffer_nm: 200.0
+  oxide_nm: 120.0
+  soc_nm: 220.0
+  siarc_nm: 30.0
+
+process:
+  duration_s: 6.0
+  ionFlux: 18.0
+  etchantFlux: 48.0
+  passivationFlux: 2.8
+  meanEnergy_eV: 75.0
+  sigmaEnergy_eV: 10.0
+  ionExponent: 100.0
+  etchStopDepth_nm: -1000.0
+
+materials:
+  SILICON:
+    material_enum: Si
+    density: 5.5
+  OXIDE:
+    material_enum: SiO2
+    density: 2.2
+  SOC:
+    material_enum: C
+    density: 1.8
+    beta_e: 0.30
+    beta_p: 0.15
+    Eth_sp: 25.0
+  SIARC:
+    material_enum: ARC
+    density: 2.4
+    beta_e: 0.25
+    beta_p: 0.08
+    Eth_sp: 22.0
+  Polymer:
+    material_enum: Polymer
+    density: 2.0
+    beta_e: 0.6
+    A_ie: 0.0722
+  Mask:
+    material_enum: Mask
+    density: 500.0
+    beta_e: 0.1
+    beta_p: 0.01
+    Eth_sp: 20.0
+
+solver:
+  coverage_tolerance: 1.0e-4
+  coverage_max_iterations: 10
+  num_threads: auto
+  rays_per_point: 100
+  spatial_scheme: LOCAL_LAX_FRIEDRICHS_1ST_ORDER
+  temporal_scheme: RUNGE_KUTTA_3RD_ORDER
+  flux_engine: AUTO
+  calculate_intermediate_velocities: true
+
+sensitivity:
+  cases:
+    - case_id: baseline
+      description: Native PCM transport baseline with endpoint-prior flux and energy settings.
+      overrides: {}
+    - case_id: high_passivation
+      description: Higher polymer precursor/passivation flux for polymer dominance probing.
+      overrides:
+        process:
+          passivationFlux: 5.6
+    - case_id: low_passivation
+      description: Lower polymer precursor/passivation flux for polymer dominance probing.
+      overrides:
+        process:
+          passivationFlux: 1.4
+    - case_id: low_energy
+      description: Lower effective mean ion energy for ion-enhancement sensitivity probing.
+      overrides:
+        process:
+          meanEnergy_eV: 55.0
+          sigmaEnergy_eV: 8.0
+    - case_id: high_energy
+      description: Higher effective mean ion energy for ion-enhancement and gouge sensitivity probing.
+      overrides:
+        process:
+          meanEnergy_eV: 95.0
+          sigmaEnergy_eV: 12.0
+    - case_id: low_ion_flux
+      description: Lower ion flux for native transport and endpoint sensitivity probing.
+      overrides:
+        process:
+          ionFlux: 12.0
+    - case_id: high_ion_flux
+      description: Higher ion flux for native transport, endpoint, and gouge sensitivity probing.
+      overrides:
+        process:
+          ionFlux: 24.0
+    - case_id: high_rays
+      description: Higher ray count confirmation case.
+      overrides:
+        solver:
+          rays_per_point: 1000

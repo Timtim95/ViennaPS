@@ -1,0 +1,430 @@
+schema_version: 0.1
+description: >
+  Traceable material physics prior database for native ViennaPS plasma etch
+  studies. Values here are priors and metadata, not validated truth. Measured
+  etch rates, SEM profiles, endpoint data, SRIM/TRIM outputs, and chemistry
+  calculations should override or calibrate these records.
+
+quality_levels:
+  measured_user: User-measured data for this tool, stack, and recipe family.
+  literature_numeric: Literature or handbook numeric value with usable context.
+  simulator_prior: Prior inherited from a simulator config or model assumption.
+  placeholder: Field intentionally reserved; do not use for calibrated claims.
+
+physics_confidence_defaults:
+  simulator_prior:
+    physical_basis: medium
+    experimental_validation: none
+    calibration_status: prior
+    extrapolation_risk: high
+    notes:
+      - Existing simulator parameter prior; calibrate with user etch-rate, SEM, endpoint, or OES data.
+  placeholder:
+    physical_basis: low
+    experimental_validation: none
+    calibration_status: placeholder
+    extrapolation_risk: high
+    notes:
+      - Reserved field; not a calibrated model input.
+
+materials:
+  Si:
+    display_name: Silicon
+    native_viennaps_material: Si
+    roles: [landing_substrate, sputter_target]
+    composition:
+      formula: Si
+      elements: {Si: 1.0}
+    density_g_cm3:
+      value: 2.329
+      quality: literature_numeric
+      note: Nominal crystalline silicon density; verify for amorphous silicon process stack.
+    fluorocarbon_native_parameters:
+      density: 5.5
+      quality: simulator_prior
+      note: Existing ViennaPS fluorocarbon config parameter, not mass density.
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_Si
+      table_path: data/srim/srim_yield_template.csv
+      surface_binding_energy_eV: null
+      threshold_energy_eV: null
+      quality: placeholder
+      note: Populate from SRIM/TRIM or measured sputter yield data.
+    chemistry_priors:
+      fluorine_reactivity: medium
+      polymer_sticking_tendency: low
+      volatile_products: [SiF4]
+      note: Silicon recess should be calibrated after oxide clear.
+    physics_confidence:
+      physical_basis: medium
+      experimental_validation: none
+      calibration_status: prior
+      extrapolation_risk: high
+      notes:
+        - Silicon chemistry and sputter response are priors until calibrated by landing/recess data.
+
+  SiO2:
+    display_name: Silicon dioxide
+    native_viennaps_material: SiO2
+    roles: [oxide_target]
+    composition:
+      formula: SiO2
+      elements: {Si: 1.0, O: 2.0}
+    density_g_cm3:
+      value: 2.2
+      quality: simulator_prior
+      note: Matches current native stack config; replace with film-specific metrology if available.
+    fluorocarbon_native_parameters:
+      density: 2.2
+      quality: simulator_prior
+      note: Existing ViennaPS fluorocarbon config parameter.
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_SiO2
+      table_path: data/srim/srim_yield_template.csv
+      surface_binding_energy_eV: null
+      threshold_energy_eV: null
+      quality: placeholder
+      note: Use SRIM/TRIM angle-energy sweeps or measured ion-beam sputter yields.
+    chemistry_priors:
+      fluorine_reactivity: high_with_ion_assistance
+      polymer_sticking_tendency: medium
+      volatile_products: [SiF4, CO, CO2]
+      note: Oxide FC etch is ion-assisted and polymer/passivation controlled.
+    physics_confidence:
+      physical_basis: medium
+      experimental_validation: none
+      calibration_status: prior
+      extrapolation_risk: moderate
+      notes:
+        - Oxide response is anchored to native endpoint runs but still needs measured etch-rate calibration.
+
+  Si3N4:
+    display_name: Silicon nitride
+    native_viennaps_material: SiN
+    roles: [future_mask_or_stop_layer]
+    composition:
+      formula: Si3N4
+      elements: {Si: 3.0, N: 4.0}
+    density_g_cm3:
+      value: 3.17
+      quality: literature_numeric
+      note: Nominal LPCVD-like silicon nitride prior; verify film.
+    fluorocarbon_native_parameters:
+      density: null
+      beta_e: null
+      beta_p: null
+      Eth_sp: null
+      quality: placeholder
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_Si3N4
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: medium
+      polymer_sticking_tendency: medium
+      volatile_products: [SiF4, NFx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: placeholder
+      extrapolation_risk: high
+      notes:
+        - Future material prior; not part of the current oxide/SOC/SiARC stack calibration.
+
+  SOC:
+    display_name: Spin-on carbon hardmask
+    native_viennaps_material: C
+    roles: [hardmask]
+    composition:
+      formula: CxHyOz
+      elements: {C: 1.0}
+      note: Actual SOC composition is formulation dependent.
+    density_g_cm3:
+      value: 1.8
+      quality: simulator_prior
+      note: Current native config prior.
+    fluorocarbon_native_parameters:
+      density: 1.8
+      beta_e: 0.30
+      beta_p: 0.15
+      Eth_sp: 25.0
+      quality: simulator_prior
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_SOC_carbon_prior
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+      note: Treat as carbon-rich effective target until measured SOC composition is available.
+    chemistry_priors:
+      fluorine_reactivity: formulation_dependent
+      polymer_sticking_tendency: high
+      volatile_products: [CFx, CO, CO2, Hx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: prior
+      extrapolation_risk: high
+      notes:
+        - SOC composition is formulation dependent; selectivity requires user film/process data.
+
+  SiARC:
+    display_name: Silicon anti-reflective coating
+    native_viennaps_material: ARC
+    roles: [hardmask_top]
+    composition:
+      formula: SiOxCyHz
+      elements: {Si: 1.0, O: 1.0, C: 1.0}
+      note: Actual SiARC composition is formulation dependent.
+    density_g_cm3:
+      value: 2.4
+      quality: simulator_prior
+      note: Current native config prior.
+    fluorocarbon_native_parameters:
+      density: 2.4
+      beta_e: 0.25
+      beta_p: 0.08
+      Eth_sp: 22.0
+      quality: simulator_prior
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_SiARC_effective_prior
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+      note: Use measured film composition before relying on SRIM mixtures.
+    chemistry_priors:
+      fluorine_reactivity: high
+      polymer_sticking_tendency: medium
+      volatile_products: [SiF4, CFx, CO, CO2]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: prior
+      extrapolation_risk: high
+      notes:
+        - SiARC composition and CF4-rich attack are priors until film-specific calibration is available.
+
+  Photoresist:
+    display_name: Organic photoresist
+    native_viennaps_material: Mask
+    roles: [future_mask]
+    composition:
+      formula: CxHyOzNz
+      elements: {C: 1.0}
+      note: Actual resist composition is formulation dependent.
+    density_g_cm3:
+      value: 1.2
+      quality: literature_numeric
+      note: Broad nominal prior only.
+    fluorocarbon_native_parameters:
+      density: null
+      beta_e: null
+      beta_p: null
+      Eth_sp: null
+      quality: placeholder
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_photoresist_carbon_prior
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: formulation_dependent
+      polymer_sticking_tendency: high
+      volatile_products: [CFx, CO, CO2, Hx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: placeholder
+      extrapolation_risk: high
+      notes:
+        - Future mask prior; verify dependency quality and measured resist composition before use.
+
+  AlN:
+    display_name: Aluminum nitride
+    native_viennaps_material: AlN
+    roles: [future_target_or_mask]
+    composition:
+      formula: AlN
+      elements: {Al: 1.0, N: 1.0}
+    density_g_cm3:
+      value: 3.26
+      quality: literature_numeric
+      note: Nominal prior; verify film.
+    fluorocarbon_native_parameters:
+      density: null
+      beta_e: null
+      beta_p: null
+      Eth_sp: null
+      quality: placeholder
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_AlN
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: material_specific
+      polymer_sticking_tendency: unknown
+      volatile_products: [AlFx, NFx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: placeholder
+      extrapolation_risk: high
+      notes:
+        - Future material prior outside the current oxide line-etch stack.
+
+  TiN:
+    display_name: Titanium nitride
+    native_viennaps_material: TiN
+    roles: [future_target_or_mask]
+    composition:
+      formula: TiN
+      elements: {Ti: 1.0, N: 1.0}
+    density_g_cm3:
+      value: 5.22
+      quality: literature_numeric
+      note: Nominal prior; verify film.
+    fluorocarbon_native_parameters:
+      density: null
+      beta_e: null
+      beta_p: null
+      Eth_sp: null
+      quality: placeholder
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_TiN
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: material_specific
+      polymer_sticking_tendency: unknown
+      volatile_products: [TiFx, NFx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: placeholder
+      extrapolation_risk: high
+      notes:
+        - Future material prior outside the current oxide line-etch stack.
+
+  W:
+    display_name: Tungsten
+    native_viennaps_material: W
+    roles: [future_metal]
+    composition:
+      formula: W
+      elements: {W: 1.0}
+    density_g_cm3:
+      value: 19.25
+      quality: literature_numeric
+      note: Nominal bulk tungsten prior.
+    fluorocarbon_native_parameters:
+      density: null
+      beta_e: null
+      beta_p: null
+      Eth_sp: null
+      quality: placeholder
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_W
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: chemistry_dependent
+      polymer_sticking_tendency: unknown
+      volatile_products: [WFx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: placeholder
+      extrapolation_risk: high
+      notes:
+        - Future metal prior outside the current oxide line-etch stack.
+
+  Al:
+    display_name: Aluminum
+    native_viennaps_material: Al
+    roles: [future_metal]
+    composition:
+      formula: Al
+      elements: {Al: 1.0}
+    density_g_cm3:
+      value: 2.70
+      quality: literature_numeric
+      note: Nominal bulk aluminum prior.
+    fluorocarbon_native_parameters:
+      density: null
+      beta_e: null
+      beta_p: null
+      Eth_sp: null
+      quality: placeholder
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_Al
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: high_for_AlFx_pathways
+      polymer_sticking_tendency: unknown
+      volatile_products: [AlFx]
+    physics_confidence:
+      physical_basis: low
+      experimental_validation: none
+      calibration_status: placeholder
+      extrapolation_risk: high
+      notes:
+        - Future metal prior outside the current oxide line-etch stack.
+
+  Polymer:
+    display_name: Fluorocarbon polymer/passivation material
+    native_viennaps_material: Polymer
+    roles: [surface_state_material, passivation]
+    composition:
+      formula: CFx
+      elements: {C: 1.0, F: 1.0}
+      note: Effective passivation layer, not a measured bulk film composition.
+    density_g_cm3:
+      value: 2.0
+      quality: simulator_prior
+      note: Current native config prior.
+    fluorocarbon_native_parameters:
+      density: 2.0
+      beta_e: 0.6
+      A_ie: 0.0722
+      quality: simulator_prior
+    sputter:
+      primary_ions: [Ar+]
+      srim_curve_id: Ar_on_CFpolymer_effective_prior
+      table_path: data/srim/srim_yield_template.csv
+      quality: placeholder
+    chemistry_priors:
+      fluorine_reactivity: not_applicable
+      polymer_sticking_tendency: explicit_layer
+      volatile_products: [CFx]
+    physics_confidence:
+      physical_basis: medium
+      experimental_validation: none
+      calibration_status: prior
+      extrapolation_risk: high
+      notes:
+        - Polymer is represented by native fluorocarbon model state plus observational surface-state proxies.
+
+reaction_species_priors:
+  neutral_etchants:
+    - F
+    - CF
+    - CF3
+  polymer_precursors:
+    - CF2
+    - C2F4
+    - CxFy
+  ion_species:
+    - Ar+
+    - CFx+
+  background_species:
+    - Ar
+    - N2
+    - CHF3
+    - CF4

@@ -1,0 +1,41 @@
+package_id: best_current_native_etch_20260513
+project: viennaps_multistack_line_etch_dsd
+created_local_date: 2026-05-13
+purpose: >
+  GitHub-facing index of the best current native ViennaPS etch simulations,
+  including representative 2D endpoint, selected DSD confirmations,
+  sidewall-adjacent microtrench/gouge stress cases, true 3D short etch,
+  and 2D-to-3D extrusion visualization.
+heavy_artifacts_policy:
+  duplicate_vtk_in_docs: false
+  preferred_storage:
+    - Git LFS for selected VTP/VTU/PVD trees
+    - GitHub Release assets for frozen simulation artifacts
+  important_note: Keep each geometry_outputs directory intact because PVD files reference sibling timestep meshes.
+selected_index: selected_artifacts.csv
+paraview_notes: paraview_quickstart.md
+staging_script: stage_selected_artifacts.ps1
+native_guardrails:
+  - Do not call an output native unless it was generated from ViennaPS Process.apply() or is clearly labeled as geometry-only native export.
+  - Label the representative 3D extrusion as 2D-native-to-3D visualization, not true d3 evolution.
+  - Treat recipe-to-plasma mapping and selectivity values as calibration priors.
+  - Treat microtrench BO cases as stress-regime probes until calibrated against SEM/profile data.
+primary_artifact_sets:
+  - role: representative_endpoint
+    run_root: runs/native_pcm_endpoint/representative_mix_low_energy
+    mode: native_viennaps_d2_process_apply
+  - role: selected_dsd_confirmations
+    run_root: runs/native_campaigns/six_hour_100A_20260513_active/phase4_selected_confirmations
+    mode: native_viennaps_d2_process_apply
+  - role: microtrench_bo
+    run_root: runs/native_microtrench_bo/physics_biased_batch001
+    mode: native_viennaps_d2_process_apply
+  - role: microtrench_amplification
+    run_root: runs/native_microtrench_amplification/isolated80_grid2_overetch80
+    mode: native_viennaps_d2_process_apply
+  - role: true_native_3d_short_etch
+    run_root: runs/native_pcm_3d_ler/short_etch_smoke
+    mode: native_viennaps_d3_process_apply
+  - role: extruded_3d_visualization
+    run_root: runs/native_pcm_endpoint/representative_mix_low_energy_3d_extruded_surface_hull
+    mode: native_viennaps_d2_extruded_to_3d

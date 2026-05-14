@@ -1,0 +1,160 @@
+schema_version: 0.1
+description: >
+  Public tool-capability priors for aligning gas recipe schemas with realistic
+  recipe knobs. These entries are not endorsements and are not substitutes for
+  the actual tool manual, interlocks, or process owner limits.
+
+confidence_defaults:
+  physical_basis: medium
+  experimental_validation: none
+  calibration_status: prior
+  extrapolation_risk: moderate
+
+tool_profiles:
+  oxford_plasmalab_100_icp_rie_public_ops_prior:
+    vendor: Oxford Instruments
+    model_family: Plasmalab/System 100 ICP-RIE
+    reactor_type: ICP_RIE
+    source_quality: public_facility_operation_spec
+    source_urls:
+      - https://aggiefab.tamu.edu/wp-content/uploads/2021/02/Operation-Spec-Oxford-System-100-RevB.pdf
+    public_limits:
+      rf_forward_power_W:
+        max: 200
+        notes: Public facility operation spec lists RF generator forward power maximum.
+      icp_forward_power_W:
+        max: 2000
+        notes: Public facility operation spec lists ICP forward power maximum.
+      gas_flow_sccm_per_channel:
+        max: 100
+        gases_listed:
+          - SF6
+          - O2
+          - Ar
+          - CHF3
+      dc_bias_V:
+        abort_if_larger_than: 500
+      cryo_temperature_C:
+        min: -100
+        max: 30
+      pressure_mTorr:
+        example_values:
+          - 15
+          - 18
+          - 21
+          - 24
+          - 27
+          - 30
+        notes: Public spec defines chamber and strike pressure fields, but the absolute pressure range should be confirmed on the target tool.
+    useful_schema_fields:
+      - pressure_mTorr.setpoint
+      - pressure_mTorr.strike
+      - pressure_mTorr.ramp_s
+      - rf_power_W
+      - source_power_W
+      - dc_bias_V
+      - helium_backing
+      - chuck_temperature_C
+      - per_gas_sccm
+
+  oxford_plasmapro_100_cobra_public_prior:
+    vendor: Oxford Instruments
+    model_family: PlasmaPro 100 Cobra ICP
+    reactor_type: ICP_RIE
+    source_quality: manufacturer_page_plus_public_facility_sheet
+    source_urls:
+      - https://plasma.oxinst.com/products/icp-etching/plasmapro-100-cobra-icp
+      - https://in.bgu.ac.il/en/nano-fab/Site%20Assets/Lists/Equipment/NewForm/Cobra.pdf
+    public_limits:
+      wafer_size:
+        manufacturer_platform: up_to_200mm
+        public_facility_sheet: up_to_4in
+      rf_power_W:
+        max_public_facility_sheet: 300
+      icp_power_W:
+        max_public_facility_sheet: 3000
+      electrode_temperature_C:
+        manufacturer_page_min: -150
+        manufacturer_page_max: 400
+      gases_listed_public_facility_sheet:
+        - C4F8
+        - SF6
+        - Ar
+        - O2
+        - CHF3
+        - N2O
+        - He
+        - Cl2
+        - BCl3
+        - C2H4
+      pressure_mTorr:
+        notes: Manufacturer page emphasizes pressure control and high gas flow at low chamber pressure; exact target-tool limits should come from local manual/tool owner.
+    useful_schema_fields:
+      - source_power_W
+      - bias_power_W
+      - pressure_mTorr
+      - per_gas_sccm
+      - chuck_temperature_C
+      - helium_backside_cooling
+
+  samco_rie_10nr_public_prior:
+    vendor: Samco
+    model_family: RIE-10NR
+    reactor_type: parallel_plate_RIE
+    source_quality: manufacturer_page
+    source_urls:
+      - https://www.samcointl.com/product/etching/rie/rie-10nr/
+    public_limits:
+      wafer_capacity:
+        max_diameter_mm: 220
+      pressure_control:
+        type: automatic_pressure_control
+        notes: Public page states precise pressure control independent of gas flow but does not expose a numeric pressure envelope.
+      materials_listed:
+        - Si
+        - SiO2
+        - SiN
+        - Poly-Si
+        - GaAs
+        - Mo
+        - Pt
+        - Polyimide
+    useful_schema_fields:
+      - rf_power_W
+      - pressure_mTorr
+      - per_gas_sccm
+
+  plasma_therm_versaline_public_prior:
+    vendor: Plasma-Therm
+    model_family: Versaline ICP RIE
+    reactor_type: ICP_RIE
+    source_quality: facility_page_plus_manufacturer_page
+    source_urls:
+      - https://www.plasmatherm.com/product/versaline/
+      - https://nanofab.ece.cmu.edu/facilities-equipment/versaline.html
+    public_limits:
+      rf_power_W:
+        example_facility_value: 500
+      wafer_size:
+        example_facility_value: 4in_or_smaller
+      process_notes:
+        - Manufacturer page emphasizes pressure control, fast gas switching, RF matching, profile control, selectivity, and ARDE reduction.
+    useful_schema_fields:
+      - source_power_W
+      - bias_power_W
+      - pressure_mTorr
+      - per_gas_sccm
+
+tool_alignment_strategy:
+  order:
+    - Match the target tool profile and installed gas box.
+    - Validate recipe gases and flows against available MFC channels.
+    - Validate pressure, RF/source power, bias power, dc bias, chuck temperature, and backside helium against public or local tool limits.
+    - Convert the bounded recipe into reduced plasma-state priors.
+    - Map reduced plasma-state priors into native ViennaPS FluorocarbonEtching inputs.
+    - Calibrate mapping with user etch-rate, endpoint, SEM/CD, OES, and silicon recess data.
+  cautions:
+    - Public specs often omit exact pressure and MFC ranges.
+    - Facility pages may impose local limits lower than manufacturer hardware capability.
+    - Tool-specific chamber geometry and pumping speed matter for residence time and polymer balance.
+    - Pressure range alone is not enough; pressure, flow, source power, bias, and exposed area are coupled.

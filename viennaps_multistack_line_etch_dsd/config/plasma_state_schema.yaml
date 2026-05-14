@@ -1,0 +1,102 @@
+schema_version: 0.1
+description: >
+  Reduced plasma-state interchange schema. This separates recipe state from
+  feature-scale process inputs. Values may come from recipe priors, OES
+  inference, LXCat/BOLSIG-derived rates, RePlaChem-reduced mechanisms, CRANE
+  outputs, or measured/calibrated process data.
+
+required_sections:
+  - metadata
+  - physics_confidence
+  - native_viennaps_inputs
+  - ion_populations
+  - neutral_species_fluxes
+  - polymer_precursor_fluxes
+  - electron_kinetics
+
+metadata:
+  schema_version: 0.1
+  source_type: recipe_prior
+  source_quality: uncalibrated_prior
+  units: feature_scale_flux_proxy
+
+physics_confidence:
+  native_process_mapping:
+    physical_basis: medium
+    experimental_validation: none
+    calibration_status: prior
+    extrapolation_risk: high
+    notes: []
+  species_partitioning:
+    physical_basis: low
+    experimental_validation: none
+    calibration_status: placeholder
+    extrapolation_risk: high
+    notes: []
+  electron_kinetics:
+    physical_basis: low
+    experimental_validation: none
+    calibration_status: placeholder
+    extrapolation_risk: high
+    notes: []
+  sheath_charging:
+    physical_basis: low
+    experimental_validation: none
+    calibration_status: placeholder
+    extrapolation_risk: high
+    notes: []
+
+native_viennaps_inputs:
+  ionFlux: null
+  etchantFlux: null
+  polyFlux: null
+  meanEnergy_eV: null
+  sigmaEnergy_eV: null
+  ionExponent: null
+
+ion_populations:
+  Ar+:
+    flux_proxy: null
+    mean_energy_eV: null
+    sigma_energy_eV: null
+    angular_model: power_cosine
+    angular_exponent: null
+  CFx+:
+    flux_proxy: null
+    mean_energy_eV: null
+    sigma_energy_eV: null
+    angular_model: power_cosine
+    angular_exponent: null
+
+neutral_species_fluxes:
+  F: {flux_proxy: null, source: unknown}
+  CF: {flux_proxy: null, source: unknown}
+  CF2: {flux_proxy: null, source: unknown}
+  CF3: {flux_proxy: null, source: unknown}
+
+polymer_precursor_fluxes:
+  CF2: {flux_proxy: null, sticking_prior: null}
+  CxFy: {flux_proxy: null, sticking_prior: null}
+
+electron_kinetics:
+  eedf_model: not_set
+  mean_electron_energy_eV: null
+  lxcat_cross_section_sources: []
+  lxcat_cross_section_metadata: []
+  reduced_rate_coefficients: []
+
+diagnostic_priors:
+  oes_features: []
+  oes_inference_status: not_connected
+
+offline_chemistry_sources:
+  lxcat: []
+  crane: []
+  replachem: []
+  plaschem_reference: []
+
+surface_state_coupling:
+  enabled: false
+  status: observational_export_only
+  notes:
+    - Surface-state exports do not force geometry.

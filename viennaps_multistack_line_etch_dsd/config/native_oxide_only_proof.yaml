@@ -1,0 +1,85 @@
+units:
+  length: nm
+  time: s
+
+geometry:
+  dimension: 2
+  grid_delta_nm: 4.0
+  domain_width_nm: 1200.0
+  line_center_nm: 0.0
+  line_width_nm: 80.0
+  line_pitch_nm: 400.0
+  line_count: 3
+  profile_margin_nm: 12.0
+  field_sampling_margin_nm: 20.0
+
+stack:
+  silicon_buffer_nm: 160.0
+  oxide_nm: 120.0
+  ideal_mask_nm: 40.0
+
+process:
+  duration_s: 24.0
+  ionFlux: 18.0
+  etchantFlux: 48.0
+  passivationFlux: 2.8
+  meanEnergy_eV: 75.0
+  sigmaEnergy_eV: 10.0
+  ionExponent: 100.0
+  etchStopDepth_nm: -1000.0
+  bottom_width_fraction_of_depth: 0.85
+
+materials:
+  SILICON:
+    material_enum: Si
+    density: 5.5
+    beta_e: 0.12
+    beta_p: 0.03
+    Eth_sp: 28.0
+  OXIDE:
+    material_enum: SiO2
+    density: 2.2
+    beta_e: 0.32
+    beta_p: 0.10
+    Eth_sp: 18.0
+  IDEAL_MASK:
+    material_enum: Mask
+    density: 500.0
+    beta_e: 0.02
+    beta_p: 0.0
+    Eth_sp: 200.0
+  Polymer:
+    material_enum: Polymer
+    density: 2.0
+    beta_e: 0.6
+    A_ie: 0.0722
+
+solver:
+  coverage_tolerance: 1.0e-4
+  coverage_max_iterations: 10
+  rays_per_point: 400
+  spatial_scheme: LOCAL_LAX_FRIEDRICHS_1ST_ORDER
+  temporal_scheme: RUNGE_KUTTA_3RD_ORDER
+  flux_engine: CPU_TRIANGLE
+  calculate_intermediate_velocities: true
+
+sensitivity:
+  cases:
+    - case_id: baseline
+      description: Oxide-only native line-space proof baseline.
+      overrides: {}
+    - case_id: high_mean_energy
+      description: Higher mean ion energy should favor more directional bottom activation and a straighter taper.
+      overrides:
+        process:
+          meanEnergy_eV: 105.0
+    - case_id: high_passivation
+      description: Higher passivation flux should increase sidewall protection and reduce the isotropic component.
+      overrides:
+        process:
+          passivationFlux: 5.2
+    - case_id: low_passivation
+      description: Lower passivation flux should expose a stronger isotropic contribution and a wider taper.
+      overrides:
+        process:
+          passivationFlux: 1.2

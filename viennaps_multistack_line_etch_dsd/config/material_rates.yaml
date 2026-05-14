@@ -1,0 +1,29 @@
+materials:
+  AIR: 0
+  SIARC: 1
+  SOC: 2
+  OXIDE: 3
+  SILICON: 4
+
+base_rates_nm_per_min:
+  OXIDE:
+    directional: 120.0
+    isotropic: 20.0
+    sputter: 10.0
+  SIARC:
+    directional: 20.0
+    isotropic: 4.0
+    sputter: 10.0
+  SOC:
+    directional: 30.0
+    isotropic: 6.0
+    sputter: 14.0
+  SILICON:
+    directional: 25.0
+    isotropic: 2.0
+    sputter: 18.0
+
+selectivity_targets:
+  oxide_to_siarc_nominal: 6.0
+  oxide_to_soc_nominal: 4.0
+  oxide_to_silicon_nominal: 3.0

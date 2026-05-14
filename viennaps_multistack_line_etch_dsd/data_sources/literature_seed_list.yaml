@@ -1,0 +1,53 @@
+fluorocarbon_oxide_etch:
+  search_terms:
+    - "CHF3 CF4 Ar SiO2 etch rate RIE"
+    - "fluorocarbon oxide etching selectivity silicon"
+    - "CF4 CHF3 plasma SiO2 etch profile"
+    - "SiO2 etch CHF3 CF4 N2 plasma"
+    - "fluorocarbon polymer passivation oxide etch"
+    - "microtrenching oxide etch fluorocarbon plasma"
+    - "oxide etch selectivity SOC hardmask"
+    - "SiARC SOC oxide etch plasma"
+  desired_fields:
+    - chemistry
+    - pressure_mTorr
+    - RF_power_W
+    - bias_power_W
+    - dc_bias_V
+    - gas_flows_sccm
+    - oxide_etch_rate_nm_min
+    - silicon_etch_rate_nm_min
+    - mask_etch_rate_nm_min
+    - selectivity
+    - sidewall_angle_deg
+    - profile_image_available
+    - substrate_temperature_C
+    - tool_type
+
+foundational_authors_topics:
+  search_terms:
+    - "Coburn Winters ion assisted etching"
+    - "Oehrlein fluorocarbon plasma etching silicon dioxide"
+    - "Schaepkens fluorocarbon oxide etching"
+    - "Standaert fluorocarbon plasma etching"
+    - "Donnelly Kornblit plasma etching review"
+    - "Winters ion enhanced etching"
+    - "Gottscho plasma etching"
+    - "Flamm plasma etching"
+
+plasma_cross_sections:
+  search_terms:
+    - "LXCat CF4 electron collision cross section"
+    - "LXCat CHF3 electron collision cross section"
+    - "LXCat Ar electron collision cross section"
+    - "LXCat N2 electron collision cross section"
+    - "Phelps Ar cross sections"
+    - "Itikawa nitrogen cross sections"
+
+oes_references:
+  search_terms:
+    - "NIST Atomic Spectra Database Ar emission lines"
+    - "SiF optical emission plasma etch endpoint"
+    - "CO optical emission oxide etch endpoint"
+    - "CF CF2 optical emission fluorocarbon plasma"
+    - "actinometry argon fluorocarbon plasma etching"

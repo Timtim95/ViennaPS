@@ -1,0 +1,10 @@
+species,wavelength_nm,line_or_band,relative_use,notes,source
+Ar,,line or multiplet to be verified,actinometry reference,To be verified against NIST or tool-specific actinometry literature.,NIST/literature verification pending
+CO,,band to be verified,oxide endpoint or carbon-oxygen byproduct trend,To be verified against fluorocarbon oxide etch OES literature.,NIST/literature verification pending
+CO2-related,,band to be verified,oxide byproduct trend if applicable,Check whether the chamber and spectrometer window make this useful.,Literature verification pending
+SiF or SiFx,,band to be verified,silicon exposure or landing indicator,Use only after verifying actual emission assignment and spectral overlap.,Literature verification pending
+CF,,band to be verified,fluorocarbon fragment trend,Useful for plasma-state trend tracking after wavelength verification.,Literature verification pending
+CF2,,band to be verified,polymerization and passivation trend,Confirm sensitivity and interference before use.,Literature verification pending
+F,,line to be verified,etchant availability trend,Verify whether direct F monitoring is realistic for the spectrometer in use.,Literature verification pending
+N2 second positive system,,band system to be verified,N2 addition and excitation trend,Useful only after line-set verification and background handling.,Literature verification pending
+CN,,band to be verified,SOC or N2-related byproduct trend if relevant,Potentially relevant when carbonaceous hardmask and nitrogen are present.,Literature verification pending

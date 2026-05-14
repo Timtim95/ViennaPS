@@ -1,0 +1,103 @@
+units:
+  length: nm
+  time: s
+
+geometry:
+  dimension: 2
+  grid_delta_nm: 4.0
+  domain_width_nm: 1200.0
+  line_center_nm: 0.0
+  line_width_nm: 80.0
+  line_pitch_nm: 400.0
+  line_count: 3
+
+stack:
+  silicon_buffer_nm: 200.0
+  oxide_nm: 120.0
+  soc_nm: 220.0
+  siarc_nm: 30.0
+
+process:
+  duration_s: 5.0
+  ionFlux: 56.0
+  etchantFlux: 150.0
+  passivationFlux: 5.0
+  meanEnergy_eV: 100.0
+  sigmaEnergy_eV: 10.0
+  ionExponent: 100.0
+  etchStopDepth_nm: -1000.0
+
+materials:
+  SILICON:
+    material_enum: Si
+    density: 5.5
+  OXIDE:
+    material_enum: SiO2
+    density: 2.2
+  SOC:
+    material_enum: C
+    density: 1.8
+    beta_e: 0.30
+    beta_p: 0.15
+    Eth_sp: 25.0
+  SIARC:
+    material_enum: ARC
+    density: 2.4
+    beta_e: 0.25
+    beta_p: 0.08
+    Eth_sp: 22.0
+  Polymer:
+    material_enum: Polymer
+    density: 2.0
+    beta_e: 0.6
+    A_ie: 0.0722
+  Mask:
+    material_enum: Mask
+    density: 500.0
+    beta_e: 0.1
+    beta_p: 0.01
+    Eth_sp: 20.0
+
+solver:
+  coverage_tolerance: 1.0e-4
+  coverage_max_iterations: 10
+  rays_per_point: 100
+  spatial_scheme: LOCAL_LAX_FRIEDRICHS_1ST_ORDER
+  temporal_scheme: RUNGE_KUTTA_3RD_ORDER
+  flux_engine: CPU_TRIANGLE
+  calculate_intermediate_velocities: true
+
+sensitivity:
+  cases:
+    - case_id: baseline
+      description: Native explicit line-tone stack baseline.
+      overrides: {}
+    - case_id: high_mean_energy
+      description: Higher mean ion energy should strengthen directional etching and tighten taper.
+      overrides:
+        process:
+          meanEnergy_eV: 140.0
+    - case_id: broad_sigma_energy
+      description: Broader sigmaEnergy should widen the ion-energy spread and soften the profile response.
+      overrides:
+        process:
+          sigmaEnergy_eV: 24.0
+    - case_id: high_ion_flux
+      description: Higher ion flux should deepen the field etch and sharpen directional removal.
+      overrides:
+        process:
+          ionFlux: 78.0
+    - case_id: high_passivation
+      description: Higher passivation flux should better protect sidewalls and reduce lateral erosion.
+      overrides:
+        process:
+          passivationFlux: 12.0
+    - case_id: endpoint_prior_rate
+      description: Slower endpoint-oriented prior using the oxide-only proof flux/energy scale near the 5-25 A/s target band.
+      overrides:
+        process:
+          ionFlux: 18.0
+          etchantFlux: 48.0
+          passivationFlux: 2.8
+          meanEnergy_eV: 75.0
+          sigmaEnergy_eV: 10.0

@@ -1,0 +1,65 @@
+schema_version: 0.1
+description: >
+  SRIM/TRIM sputter-yield target matrix for oxide etch physics priors.
+  This file defines requested calculations only. Generated SRIM/TRIM outputs
+  must be imported separately; do not treat this as populated sputter data.
+
+srim:
+  install_root: C:\SRIM
+  output_root: C:\SRIM Outputs
+  fallback_data_root: C:\Data
+  project_import_dir: data/srim/generated
+
+projectile:
+  name: Ar+
+  element: Ar
+  charge_state: 1
+
+energy_grid_eV: [50, 75, 100, 150, 200, 300, 500]
+angle_grid_deg: [0, 15, 30, 45, 60, 75]
+
+targets:
+  - target_id: Ar_on_SiO2
+    material: SiO2
+    display_name: Silicon dioxide
+    composition: {Si: 1.0, O: 2.0}
+    density_g_cm3: 2.2
+    role: oxide_target
+    confidence: prior_request
+
+  - target_id: Ar_on_Si
+    material: Si
+    display_name: Silicon / amorphous-silicon landing layer
+    composition: {Si: 1.0}
+    density_g_cm3: 2.329
+    role: landing_substrate
+    confidence: prior_request
+
+  - target_id: Ar_on_SOC_carbon_prior
+    material: SOC
+    display_name: Spin-on carbon effective carbon-rich prior
+    composition: {C: 1.0}
+    density_g_cm3: 1.8
+    role: carbon_hardmask
+    confidence: formulation_dependent_prior_request
+
+  - target_id: Ar_on_SiARC_effective_prior
+    material: SiARC
+    display_name: Silicon ARC effective Si/O/C prior
+    composition: {Si: 1.0, O: 1.0, C: 1.0}
+    density_g_cm3: 2.4
+    role: siarc_hardmask
+    confidence: formulation_dependent_prior_request
+
+  - target_id: Ar_on_Polymer_effective_prior
+    material: Polymer
+    display_name: Fluorocarbon polymer effective CFx prior
+    composition: {C: 1.0, F: 1.5}
+    density_g_cm3: 1.5
+    role: passivation_polymer
+    confidence: effective_prior_request
+
+notes:
+  - SRIM/TRIM provides ballistic sputter priors, not fluorocarbon chemical etch or polymerization.
+  - SOC, SiARC, and Polymer are effective targets until measured film composition is available.
+  - Imported outputs should populate data/srim/generated/*.csv with material/projectile/energy/angle/yield columns.

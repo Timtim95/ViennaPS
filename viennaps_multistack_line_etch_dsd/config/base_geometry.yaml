@@ -1,0 +1,26 @@
+units: nm
+
+line:
+  pattern_style: isolated_line
+  pitch_nm: 400
+  feature_width_nm: 80
+  open_cd_nm: 120
+  mask_line_width_nm: 80
+  domain_width_nm: 800
+
+layers:
+  siarc_nm: 30
+  soc_nm: 220
+  oxide_nm: 120
+  silicon_buffer_nm: 200
+
+mesh:
+  grid_delta_nm: 2.0
+
+simulation:
+  dimension: 2
+  nominal_time_min: null
+  overetch_fraction: 0.15
+  max_time_min: 5.0
+  time_step_min: 0.01
+  stop_on_oxide_clear: true

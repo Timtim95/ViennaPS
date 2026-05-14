@@ -1,0 +1,51 @@
+schema_version: 0.1
+description: >
+  Standard metadata for rating physics priors, imported model outputs, and
+  calibrated parameters. These confidence tags are provenance/audit metadata;
+  they do not imply validation unless experimental_validation is high and
+  calibration_status is measured or fitted.
+
+allowed_values:
+  physical_basis: [low, medium, high]
+  experimental_validation: [none, low, medium, high]
+  calibration_status: [placeholder, prior, imported_model, fitted, measured]
+  extrapolation_risk: [low, moderate, high]
+
+required_fields:
+  - physical_basis
+  - experimental_validation
+  - calibration_status
+  - extrapolation_risk
+  - notes
+
+defaults:
+  placeholder:
+    physical_basis: low
+    experimental_validation: none
+    calibration_status: placeholder
+    extrapolation_risk: high
+    notes: []
+  prior:
+    physical_basis: medium
+    experimental_validation: none
+    calibration_status: prior
+    extrapolation_risk: high
+    notes: []
+  imported_model:
+    physical_basis: high
+    experimental_validation: low
+    calibration_status: imported_model
+    extrapolation_risk: moderate
+    notes: []
+  fitted:
+    physical_basis: medium
+    experimental_validation: medium
+    calibration_status: fitted
+    extrapolation_risk: moderate
+    notes: []
+  measured:
+    physical_basis: high
+    experimental_validation: high
+    calibration_status: measured
+    extrapolation_risk: low
+    notes: []

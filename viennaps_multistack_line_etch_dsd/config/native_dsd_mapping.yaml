@@ -1,0 +1,66 @@
+description: >
+  Transparent recipe-to-native-ViennaPS mapping for the first native PCM DSD sweep.
+  These are calibration priors only. They convert tool recipe factors into effective
+  FluorocarbonEtching inputs and material selectivity knobs; they are not a
+  reactor-scale plasma solution.
+
+center_process:
+  ionFlux: 18.0
+  etchantFlux: 48.0
+  passivationFlux: 2.8
+  meanEnergy_eV: 55.0
+  sigmaEnergy_eV: 8.0
+  ionExponent: 100.0
+
+process_bounds:
+  ionFlux: [8.0, 32.0]
+  etchantFlux: [25.0, 75.0]
+  passivationFlux: [0.8, 7.0]
+  meanEnergy_eV: [30.0, 105.0]
+  sigmaEnergy_eV: [4.0, 18.0]
+  ionExponent: [60.0, 140.0]
+
+process_gains:
+  ionFlux:
+    RF_norm: 0.35
+    pressure_norm: -0.06
+  etchantFlux:
+    negative_ratio_norm: 0.30
+    RF_norm: 0.08
+    positive_N2_norm: -0.08
+  passivationFlux:
+    ratio_norm: 0.55
+    N2_norm: 0.15
+    pressure_norm: 0.12
+  meanEnergy_eV:
+    bias_norm_eV: 18.0
+    RF_norm_eV: 8.0
+    pressure_norm_eV: -5.0
+    Ar_norm_eV: 4.0
+  sigmaEnergy_eV:
+    pressure_norm_eV: 2.5
+    abs_bias_norm_eV: 1.5
+    abs_RF_norm_eV: 0.8
+  ionExponent:
+    pressure_norm: -20.0
+    positive_ratio_norm: 8.0
+    bias_norm: 4.0
+
+material_selectivity_priors:
+  description: >
+    First-pass selectivity priors for native FluorocarbonEtching material parameters.
+    CF4-rich conditions increase effective SiARC/SOC attack; CHF3/N2-rich conditions
+    increase passivation. User etch-rate data should replace these values later.
+  SIARC:
+    beta_e_negative_ratio_gain: 0.35
+    beta_e_positive_ratio_loss: 0.12
+    beta_p_Ar_gain: 0.20
+    Eth_sp_bias_drop_eV: 2.0
+  SOC:
+    beta_e_negative_ratio_gain: 0.18
+    beta_e_positive_ratio_loss: 0.20
+    beta_p_Ar_gain: 0.15
+    Eth_sp_bias_drop_eV: 1.5
+  Polymer:
+    A_ie_bias_gain: 0.12
+    A_ie_pressure_loss: 0.08
